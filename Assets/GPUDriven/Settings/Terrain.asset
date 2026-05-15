@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d101d4b250138b40be0cb121988a121, type: 3}
+  m_Name: Terrain
+  m_EditorClassIdentifier: 
+  m_terrainCompute: {fileID: 7200000, guid: 92a93a523d3550f4a918a89a35ab1af2, type: 3}
+  m_maxLod: 3
+  m_baseNodeNum: 4
+  m_nodeDevidePatch: 8
+  m_worldSize: {x: 2048, y: 409.6, z: 2048}
+  m_heightMap: {fileID: 2800000, guid: 689f2301533174449ace0c7f01a246f4, type: 3}
+  m_minMaxHeightMap: {fileID: 2800000, guid: 0cab4ab6c7b421e4787aa0f95de36ee1, type: 2}
+  m_normalMap: {fileID: 2800000, guid: 9d7ec335bf61ffe4a9c2b711331fff5e, type: 3}
+  hizmap: {fileID: 0}
+  terrainMaterial: {fileID: 2100000, guid: af68f0b848e50264a9c0763dac829077, type: 2}
+  debugMaterial: {fileID: 2100000, guid: 40b13024aeab15244a2684ab4121c5b1, type: 2}
