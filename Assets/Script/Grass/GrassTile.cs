@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace Tutorial604
@@ -25,6 +26,27 @@ namespace Tutorial604
                 zResolutionDivisor = zd;
             }
         }
+      
+        public struct GrassBlade
+        {
+            float3 position;
+            float rotAngle;
+            float hash;
+            float height;
+            float width;
+            float tilt;
+            float bend;
+            float3 surfaceNorm;
+            float windForce;
+            float sideBend;
+            float terrainColorBlending;
+            
+            public static int GetStride(){
+            {
+                return sizeof(float)*11;
+            }}
+        };
+      
     }
 
 }

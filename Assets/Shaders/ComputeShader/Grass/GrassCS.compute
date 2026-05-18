@@ -14,6 +14,7 @@ struct GrassBlade
     float3 surfaceNorm;
     float windForce;
     float sideBend;
+    float terrainColorBlending;
 };
 
 struct ClumpParameters
@@ -28,6 +29,7 @@ struct ClumpParameters
     float tiltRandom;
     float baseBend;
     float bendRandom;
+    float terrainColorBlending;
 };
 
 StructuredBuffer<ClumpParameters> _ClumpParameters;
@@ -171,7 +173,7 @@ void Main(uint3 id : SV_DispatchThreadID)
             float2 bladeFacing = normalize(HashFloat2(id.xy) * 2 - 1);
             bladeFacing = normalize(lerp(bladeFacing, sharedClumpFacing, bladeParameters.pointInSameDirection));
             float combinedFacingAngle = atan2(bladeFacing.y, bladeFacing.x);
-
+            blade.terrainColorBlending=bladeParameters.terrainColorBlending;
             //wind
             float2 worldUV = position.xz;
             float2 localWindUV = worldUV * _LocalWindScale;

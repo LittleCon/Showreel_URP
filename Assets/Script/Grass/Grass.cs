@@ -12,14 +12,12 @@ namespace Tutorial604
         [SerializeField]
         private Material material;
         public Camera cam;
-
         public int tileResolution = 32;
         public int tileCount = 10;
 
-
-
         [SerializeField, Range(0, 2)]
         public float jitterStrength;
+  
 
         [Header("Culling")]
         public float distanceCullStartDisLOD0;
@@ -164,12 +162,12 @@ namespace Tutorial604
         {
             int tileMax = 16;
             //14 floats: position, rotAngle, hash, height, width, tilt, bend, surfaceNorm, windForce, sideBend
-            grassBladesBuffer = new ComputeBuffer(tileResolution * tileResolution * tileMax, sizeof(float) * 14, ComputeBufferType.Append);
+            grassBladesBuffer = new ComputeBuffer(tileResolution * tileResolution * tileMax,GrassBlade.GetStride(), ComputeBufferType.Append);
             grassBladesBuffer.SetCounterValue(0);
 
             argsBuffer = new ComputeBuffer(1, ARGS_STRIDE, ComputeBufferType.IndirectArguments);
 
-            clumpParametersBuffer = new ComputeBuffer(clumpParameters.Count, sizeof(float) * 10);
+            clumpParametersBuffer = new ComputeBuffer(clumpParameters.Count, ClumpParameters.GetStride());
             UpdateClumpParametersBuffer();
         }
 
@@ -479,9 +477,10 @@ namespace Tutorial604
         {
             ComputeBuffer.CopyCount(grassBladesBuffer, argsBuffer, sizeof(int)); // Get grass blade count from compute shader.
 
-            // Render grass using procedural indirect draw, utilizing compute buffer for instances.
             Graphics.DrawProceduralIndirect(material, bounds, MeshTopology.Triangles, argsBuffer,
                 0, null, null, UnityEngine.Rendering.ShadowCastingMode.Off, true, gameObject.layer);
+
+            // Render grass using procedural indirect draw, utilizing compute buffer for instances.
         }
 
         private void DisposeBuffers()

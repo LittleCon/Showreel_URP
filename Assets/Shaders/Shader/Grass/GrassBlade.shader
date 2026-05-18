@@ -19,6 +19,9 @@ Shader "FRender/BezierBlade"
         _WaveSpeed("Wave Speed", Float) = 1
         _SinOffsetRange("Phase Variation", Range(0, 10)) = 0.3
         _PushTipForward("Push Tip Forward", Range(0, 2)) = 0
+        
+        _GrassTerrainTex("GrassTerrainTex",2D)="white"{}
+        _TerrainCombine("TerrainCombine",Range(0,1))=0
     }
     SubShader
     {
@@ -61,6 +64,7 @@ Shader "FRender/BezierBlade"
                 float3 surfaceNorm;
                 float windForce;
                 float sideBend;
+                float terrainColorBlending;
             };
 
             StructuredBuffer<GrassBlade> _GrassBlades;
@@ -79,11 +83,14 @@ Shader "FRender/BezierBlade"
             float _WaveSpeed;
             float _SinOffsetRange;
             float _PushTipForward;
+            float _TerrainCombine;
 
             TEXTURE2D(_GrassAlbedo);
             SAMPLER(sampler_GrassAlbedo);
             TEXTURE2D(_GrassGloss);
             SAMPLER(sampler_GrassGloss);
+            TEXTURE2D(_GrassTerrainTex);
+            SAMPLER(sampler_GrassTerrainTex);
 
             struct Attributes
             {
@@ -98,7 +105,7 @@ Shader "FRender/BezierBlade"
                 float3 curvedNorm : TEXCOORD1;
                 float3 originalNorm : TEXCOORD2;
                 float2 uv : TEXCOORD3;
-                float t : TEXCOORD4;
+                float4 t : TEXCOORD4;
             };
 
             float3 GetP0()
@@ -175,6 +182,11 @@ Shader "FRender/BezierBlade"
                 );
             }
 
+            float Remap(float In, float2 InMinMax, float2 OutMinMax)
+            {
+                return OutMinMax.x + (In - InMinMax.x) * (OutMinMax.y - OutMinMax.x) / (InMinMax.y - InMinMax.x);
+            }
+            
             Varyings vert(Attributes IN)
             {
                 Varyings OUT;
@@ -203,10 +215,20 @@ Shader "FRender/BezierBlade"
                 float t = vertColor.r;
                 float3 centerPos = CubicBezier(p0, p1, p2, p3, t);
 
-                float width = blade.width * (1 - _TaperAmount * t);
+                float width = blade.width ;
+
+                float distanceFromCamera = length(_WorldSpaceCameraPos - blade.position);
+                 width += saturate(Remap(distanceFromCamera,
+                                         float2(40,
+                                            120),
+                                         //扩大远处草范围 // 近端起点（如 50 m）远端终点（如 200 m）
+                                         float2(0, 0.1))) ;
+                width=width* (1 - _TaperAmount * t);
+                
                 float side = vertColor.g * 2 - 1;
                 float3 position = centerPos + float3(0, 0, side * width);
-
+                
+                
                 float3 tangent = CubicBezierTangent(p0, p1, p2, p3, t);
                 float3 normal = normalize(cross(tangent, float3(0,0,1)));
 
@@ -237,7 +259,7 @@ Shader "FRender/BezierBlade"
                 OUT.originalNorm = normal;
                 OUT.positionWS = position;
                 OUT.uv = uv;
-                OUT.t = t;
+                OUT.t = float4(t,blade.terrainColorBlending,0,0);
 
                 return OUT;
             }
@@ -252,7 +274,7 @@ Shader "FRender/BezierBlade"
 
                 float3 grassAlbedo = saturate(_GrassAlbedo.Sample(sampler_GrassAlbedo, i.uv));
 
-                float4 grassCol = lerp(_BottomColor, _TopColor, i.t);
+                float4 grassCol = lerp(_BottomColor, _TopColor, i.t.x);
 
                 float3 albedo = grassCol.rgb * grassAlbedo;
 
@@ -262,8 +284,9 @@ Shader "FRender/BezierBlade"
 
                 BRDFData brdfData;
                 half alpha = 1;
-
-                InitializeBRDFData(albedo, 0, half3(1, 1, 1), gloss, alpha, brdfData);
+                float4 grassTerrain = SAMPLE_TEXTURE2D(_GrassTerrainTex,sampler_GrassTerrainTex,i.uv);
+              
+                InitializeBRDFData(albedo, i.t.x*0.5, half3(1, 1, 1), gloss, alpha, brdfData);
                 float3 directBRDF = DirectBRDF(brdfData, n, mainLight.direction, v) * mainLight.color;
 
                 // Final color calculation
@@ -271,7 +294,10 @@ Shader "FRender/BezierBlade"
 
                 float4 col;
                 col = float4(finalColor, grassCol.a); // Alpha from grassCol
-
+                
+                col = lerp(col,grassTerrain,i.t.y);
+              
+                
                 return half4(col);
             }
             ENDHLSL

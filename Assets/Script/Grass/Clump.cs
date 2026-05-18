@@ -15,5 +15,11 @@ namespace Tutorial604
         public float tiltRandom;          // 草叶倾斜度的随机变化范围
         public float baseBend;            // 草叶的基础弯曲度，控制整体曲线形状
         public float bendRandom;          // 草叶弯曲度的随机变化范围
+        public float terrainColorBlending;
+        
+        public static int GetStride(){
+        {
+            return sizeof(float)*11;
+        }}
     }
 }
