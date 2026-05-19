@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FRender Pipeline_Rock
+  m_Shader: {fileID: 4800000, guid: 426074d5d6e7fa24f9c482c8f0b88ed3, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _NORMALBLUR_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _AlbedoMap:
+        m_Texture: {fileID: 2800000, guid: 4981838cd4e75f642bd2ff0028883fc0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CoverageAlbedo:
+        m_Texture: {fileID: 2800000, guid: ecb66abbeddf7cf4cab9d650cc9079ee, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CoverageHeight:
+        m_Texture: {fileID: 2800000, guid: 24c4297b6a8c4f54786e50bf294b2223, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CoverageMask:
+        m_Texture: {fileID: 2800000, guid: d001f287f685a644e95e31624a5d75af, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CoverageNormal:
+        m_Texture: {fileID: 2800000, guid: 2d8aac1a1fafee647b00de8ab9f3b9dc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailAlbedo:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 2800000, guid: 7b410ec2b42ad294291b26a682b043d8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormal:
+        m_Texture: {fileID: 2800000, guid: c702072bfd45821498ec4db6b36c089e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskMapRGBA:
+        m_Texture: {fileID: 2800000, guid: c09cd75486711cc438ce4e09ac946267, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 2800000, guid: fc5609731d240e44891c469aee0b80e3, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _CoverageAO: 1
+    - _CoverageAmount: 1.01
+    - _CoverageFalloff: 20
+    - _CoverageSmoothness: 0.43
+    - _DetailNormalIntensity: -3
+    - _DisplacementAmount: 0.304
+    - _NormalBlur: 1
+    - _NormalIntensity: -1.03
+    - _Occlusion: 1
+    - _Smoothness: 0.528
+    m_Colors:
+    - _OffsetDetail: {r: 1, g: 1, b: 0, a: 0}
+    - _TilingCoverage: {r: 0.2, g: 0.23, b: 0, a: 0}
+    - _TilingDetail: {r: 4, g: 3, b: 0, a: 0}
+  m_BuildTextureStacks: []
