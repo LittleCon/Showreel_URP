@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace Tutorial604
 {
+    
     public partial class Grass : MonoBehaviour
     {
         [SerializeField]
@@ -17,7 +18,11 @@ namespace Tutorial604
 
         [SerializeField, Range(0, 2)]
         public float jitterStrength;
-  
+        
+        [Header("Mask")]
+        public Texture2D growMask;
+        public Texture2D colorMask;
+        
 
         [Header("Culling")]
         public float distanceCullStartDisLOD0;
@@ -98,6 +103,19 @@ namespace Tutorial604
             Initialize();
 
             bounds = new Bounds(Vector3.zero, Vector3.one * 10000f);
+        }
+
+        private void OnEnable()
+        {
+            #if UNITY_EDITOR
+            if (Application.isEditor)
+            {
+                Initialize();
+
+                bounds = new Bounds(Vector3.zero, Vector3.one * 10000f);
+            }
+            
+            #endif
         }
 
         void Start()
@@ -199,10 +217,15 @@ namespace Tutorial604
             meshColorsBuffer = CreateBuffer<Color>(colors, sizeof(float) * 4);
             meshUvsBuffer = CreateBuffer<Vector2>(uvs, sizeof(float) * 2);
 
+
             material.SetBuffer("Triangles", meshTrianglesBuffer);
             material.SetBuffer("Colors", meshColorsBuffer);
             material.SetBuffer("Uvs", meshUvsBuffer);
             material.SetBuffer(grassBladesBufferID, grassBladesBuffer);
+            material.SetTexture("_ColorMaskMap",colorMask);
+            
+            material.SetVector("_TerrainPosition",terrains[0].transform.position);
+            material.SetVector("_TerrainSize",terrains[0].terrainData.size);
         }
 
         private void CreateClumpTexture()
@@ -450,7 +473,7 @@ namespace Tutorial604
             computeShader.SetTexture(0, heightMapID, terrain.terrainData.heightmapTexture);
             if (terrain.terrainData.alphamapTextures.Length > 0)
             {
-                computeShader.SetTexture(0, detailMapID, terrain.terrainData.alphamapTextures[0]);
+                computeShader.SetTexture(0, detailMapID, growMask);
             }
 
             computeShader.SetFloat(heightMapScaleID, terrain.terrainData.size.x);

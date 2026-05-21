@@ -21,6 +21,8 @@ struct Varings
     float4 tSpace2:TEXCOORD4;
     half4 fogFactorAndVertexLight : TEXCOORD5;
     float4 lightmapUVOrVertexSH : TEXCOORD6;
+    float3 positionWS:TEXCOORD7;
+    float4 screenPos:TEXCOORD8;
 };
 
 Varings vert(Attributes input)
@@ -28,6 +30,7 @@ Varings vert(Attributes input)
     Varings output;
 
     float3 positionWS = TransformObjectToWorld(input.positionOS);
+    output.positionWS=positionWS;
     float3 normalWS = TransformObjectToWorldNormal(input.normalOS);
     //用于计算覆盖层的高度置换
     float4 triplanar = TriplanarSampling( _CoverageHeight, positionWS, normalWS, _CoverageFalloff, _TilingCoverage );
@@ -56,6 +59,7 @@ Varings vert(Attributes input)
     half fogFactor = ComputeFogFactor( vertexInput.positionCS.z );
     output.fogFactorAndVertexLight = half4(fogFactor, vertexLight);
     output.positionCS = vertexInput.positionCS;
+    output.screenPos = ComputeScreenPos(vertexInput.positionCS);
     return output;
 }
 
@@ -207,8 +211,11 @@ float4 frag(Varings input):SV_Target
     surfaceData.clearCoatSmoothness = 1;
 
     half4 color = UniversalFragmentPBR( inputData, surfaceData);
+   
+    float2 screenUV = input.screenPos.xy/ input.screenPos.w;
 
-    return color;
+    color.rgb = lerp (color.rgb,SampleTerrain(input.positionWS,color,screenUV),_TerrainBlender);
+    return  color;
 				
 }
 

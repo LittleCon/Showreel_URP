@@ -24,6 +24,7 @@ float _CoverageAmount;
 float _CoverageFalloff;
 float _NormalIntensity;
 float _DetailNormalIntensity;
+float _TerrainBlender;
 float4 _TilingCoverage;
 float4 _TilingDetail;
 float4 _OffsetDetail;
@@ -79,6 +80,25 @@ inline float4 TriplanarSampling289( sampler2D topTexMap, float3 worldPos, float3
     zNorm = tex2D( topTexMap, tiling * worldPos.xy * float2( -nsign.z, 1.0 ) );
     return xNorm * projNormal.x + yNorm * projNormal.y + zNorm * projNormal.z;
 }
-			
+
+float4 _TerrainPosition;
+float4 _TerrainSize;
+TEXTURE2D(_TerrainSplatMap);SAMPLER(sampler_TerrainSplatMap);
+TEXTURE2D(_TerrainPreTextre);SAMPLER(sampler_TerrainPreTextre);
+TEXTURE2D(_TerrainHeightMap);SAMPLER(sampler_TerrainHeightMap);
+float3 SampleTerrain(float3 positionWS,float3 albedo,float2 screenUV)
+{
+    float2 terrainUV =( positionWS-_TerrainPosition).xz/_TerrainSize.xz;
+    float terrainHeight = SAMPLE_TEXTURE2D(_TerrainHeightMap,sampler_TerrainHeightMap,terrainUV)*_TerrainSize.y;
+    terrainHeight+=_TerrainPosition.y;
+    float currentHeight = positionWS.y;
+    float d = saturate(currentHeight-terrainHeight );
+    float y = smoothstep(0, 0.1, d);
+   
+
+    float4 terrainAlbedo = SAMPLE_TEXTURE2D(_TerrainPreTextre,sampler_TerrainPreTextre,screenUV);
+    float3 finalAlbedo = lerp(terrainAlbedo,albedo,y);
+    return finalAlbedo;
+}
 
 #endif // CUBIC_BEZIER_INCLUDED

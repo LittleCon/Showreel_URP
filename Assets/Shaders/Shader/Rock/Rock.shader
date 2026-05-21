@@ -8,8 +8,8 @@ Shader "FRender Pipeline/Rock"
         _MaskMapRGBA("MaskMapRGBA",2D)="white"{}
         _Smoothness("Smoothness", Range( 0 , 1)) = 1
         _Occlusion("Ambient Occlusion", Range( 0 , 1)) = 1
-        
         [Toggle]_NormalBlur("Normal Blur", Float) = 1
+    	 [Toggle]_TerrainBlender("TerrainBlender", Float) = 1
         _DetailAlbedo("DetailAlbedo",2D)="gray"{}
         [NoScaleOffset][Normal]_DetailNormal("Detail Normal", 2D) = "bump" {}
         _DetailNormalIntensity("DetailNormalIntensity", Range( -3 , 3)) = 1

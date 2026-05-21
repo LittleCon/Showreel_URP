@@ -134,7 +134,8 @@ GameObject:
   - component: {fileID: 171148230}
   - component: {fileID: 171148232}
   - component: {fileID: 171148231}
-  m_Layer: 0
+  - component: {fileID: 171148233}
+  m_Layer: 3
   m_Name: Terrain (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -215,6 +216,28 @@ Terrain:
   m_EnableHeightmapRayTracing: 1
   m_EnableTreesAndDetailsRayTracing: 0
   m_TreeMotionVectorModeOverride: 3
+--- !u!114 &171148233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 171148229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25c9c4180c2e8cd44bc3215b1b9d75a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  drawType: 2
+  flowMapTexture: {fileID: 0}
+  MaskMapTexture: {fileID: 2800000, guid: 4177fcca3092f644b8fa1d43164f3fef, type: 3}
+  textureType: 0
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 8
+  rgbSplit: 4
+  growMaskMap: {fileID: 2800000, guid: 4177fcca3092f644b8fa1d43164f3fef, type: 3}
+  colorMap: {fileID: 0}
 --- !u!1 &203844586
 GameObject:
   m_ObjectHideFlags: 0
@@ -343,15 +366,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: f11c9524cada0b044a90fa194d351893, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 369.8
+      value: 359.09
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f11c9524cada0b044a90fa194d351893, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -18.43
+      value: -24.06
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f11c9524cada0b044a90fa194d351893, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 195.5
+      value: 248.76
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f11c9524cada0b044a90fa194d351893, type: 3}
       propertyPath: m_LocalRotation.w
@@ -389,11 +412,37 @@ PrefabInstance:
       propertyPath: m_Name
       value: CliffStoneMediumARHE_LOD0
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f11c9524cada0b044a90fa194d351893, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f11c9524cada0b044a90fa194d351893, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 611228369}
   m_SourcePrefab: {fileID: 100100000, guid: f11c9524cada0b044a90fa194d351893, type: 3}
+--- !u!1 &611228368 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f11c9524cada0b044a90fa194d351893, type: 3}
+  m_PrefabInstance: {fileID: 611228367}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &611228369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 611228368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d1712f2ce308f14b8376fda42c2c3d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  terrain: {fileID: 171148232}
+  material: {fileID: 2100000, guid: 620636db777c4594284afe65b09b6c91, type: 2}
 --- !u!1 &961739749
 GameObject:
   m_ObjectHideFlags: 0
@@ -524,8 +573,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 961739749}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.029288182, y: 0.9664219, z: -0.122527435, w: 0.22395998}
-  m_LocalPosition: {x: 52.056858, y: 15.725063, z: 114.32315}
+  m_LocalRotation: {x: -0.002096763, y: -0.97666717, z: 0.21461976, w: -0.0074278405}
+  m_LocalPosition: {x: 362.3989, y: -17.334148, z: 262.99634}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -615,6 +664,8 @@ MonoBehaviour:
   tileResolution: 300
   tileCount: 16
   jitterStrength: 0
+  growMask: {fileID: 2800000, guid: 4177fcca3092f644b8fa1d43164f3fef, type: 3}
+  colorMask: {fileID: 2800000, guid: 9f66a44095ea3344ebc1dde12fed9e09, type: 3}
   distanceCullStartDisLOD0: 5
   distanceCullEndDisLOD0: 80
   distanceCullStartDisLOD1: 120
@@ -681,13 +732,14 @@ GameObject:
   - component: {fileID: 1347204757}
   - component: {fileID: 1347204756}
   - component: {fileID: 1347204755}
+  - component: {fileID: 1347204759}
   m_Layer: 0
   m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!64 &1347204755
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -730,7 +782,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8b103ab3e79ee0040aa4ae01d96ee6db, type: 2}
+  - {fileID: 2100000, guid: 2aa08e9bf599f8a4c8ca2cd9dc5936b0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -768,13 +820,27 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1347204754}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 304.64078, y: -106.34842, z: 157.1036}
+  m_LocalRotation: {x: -0, y: -0, z: -0.24790739, w: 0.96878374}
+  m_LocalPosition: {x: 363.81, y: -21.89, z: 268.8}
   m_LocalScale: {x: 10, y: 10, z: 10}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -28.707}
+--- !u!114 &1347204759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1347204754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d1712f2ce308f14b8376fda42c2c3d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  terrain: {fileID: 171148232}
+  material: {fileID: 2100000, guid: 2aa08e9bf599f8a4c8ca2cd9dc5936b0, type: 2}
 --- !u!1 &1862417056
 GameObject:
   m_ObjectHideFlags: 0
@@ -784,7 +850,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1862417058}
-  - component: {fileID: 1862417057}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -792,18 +857,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1862417057
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1862417056}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57de7b5a9ca1dfc4c9d35a631d3a23e7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &1862417058
 Transform:
   m_ObjectHideFlags: 0

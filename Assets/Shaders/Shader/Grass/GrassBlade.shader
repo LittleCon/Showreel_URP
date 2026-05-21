@@ -20,8 +20,6 @@ Shader "FRender/BezierBlade"
         _SinOffsetRange("Phase Variation", Range(0, 10)) = 0.3
         _PushTipForward("Push Tip Forward", Range(0, 2)) = 0
         
-        _GrassTerrainTex("GrassTerrainTex",2D)="white"{}
-        _TerrainCombine("TerrainCombine",Range(0,1))=0
     }
     SubShader
     {
@@ -79,18 +77,22 @@ Shader "FRender/BezierBlade"
             float4 _TopColor;
             float4 _BottomColor;
 
+            float4 _TerrainPosition;
+            float4 _TerrainSize;
+
             float _WaveAmplitude;
             float _WaveSpeed;
             float _SinOffsetRange;
             float _PushTipForward;
-            float _TerrainCombine;
 
             TEXTURE2D(_GrassAlbedo);
             SAMPLER(sampler_GrassAlbedo);
             TEXTURE2D(_GrassGloss);
             SAMPLER(sampler_GrassGloss);
-            TEXTURE2D(_GrassTerrainTex);
-            SAMPLER(sampler_GrassTerrainTex);
+            TEXTURE2D(_TerrainPreTextre);
+            SAMPLER(sampler_TerrainPreTextre);
+            TEXTURE2D(_ColorMaskMap);
+            SAMPLER(sampler_ColorMaskMap);
 
             struct Attributes
             {
@@ -273,6 +275,10 @@ Shader "FRender/BezierBlade"
                 float3 v = normalize(GetCameraPositionWS() - i.positionWS);
 
                 float3 grassAlbedo = saturate(_GrassAlbedo.Sample(sampler_GrassAlbedo, i.uv));
+                float2 terrainUV = (i.positionWS.xz-_TerrainPosition.xz)/_TerrainSize.xz;
+                float4 colorMask = SAMPLE_TEXTURE2D(_ColorMaskMap,sampler_ColorMaskMap,terrainUV);
+                grassAlbedo=lerp(grassAlbedo,colorMask,colorMask.r);
+
 
                 float4 grassCol = lerp(_BottomColor, _TopColor, i.t.x);
 
@@ -284,7 +290,8 @@ Shader "FRender/BezierBlade"
 
                 BRDFData brdfData;
                 half alpha = 1;
-                float4 grassTerrain = SAMPLE_TEXTURE2D(_GrassTerrainTex,sampler_GrassTerrainTex,i.uv);
+                float4 grassTerrain = SAMPLE_TEXTURE2D(_TerrainPreTextre,sampler_TerrainPreTextre,i.uv);
+            
               
                 InitializeBRDFData(albedo, i.t.x*0.5, half3(1, 1, 1), gloss, alpha, brdfData);
                 float3 directBRDF = DirectBRDF(brdfData, n, mainLight.direction, v) * mainLight.color;
