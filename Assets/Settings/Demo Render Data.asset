@@ -1,5 +1,22 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-3456113623005595172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec6fa049fc8d37c4296b9b84f313afa6, type: 3}
+  m_Name: SSRRenderFeature
+  m_EditorClassIdentifier: 
+  m_Active: 0
+  cameraLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  renderPassEvent: 500
 --- !u!114 &-3195648057207569310
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13,6 +30,68 @@ MonoBehaviour:
   m_Name: PreTerrainRenderFeature
   m_EditorClassIdentifier: 
   m_Active: 1
+--- !u!114 &-2960588121170925598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 884035593a0438b458c9ec09196e3f37, type: 3}
+  m_Name: ScreenSpacePlanarReflectionsPSFeature
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  Settings:
+    cs: {fileID: 4800000, guid: a5be787e2e027d84b8baf9f641b68f71, type: 3}
+    ShouldRenderSSPR: 1
+    HorizontalReflectionPlaneHeightWS: 0.01
+    FadeOutScreenBorderWidthVerticle: 0.296
+    FadeOutScreenBorderWidthHorizontal: 0.01
+    ScreenLRStretchIntensity: 0
+    ScreenLRStretchThreshold: -0.304
+    TintColor: {r: 1, g: 1, b: 1, a: 1}
+    RT_height: 512
+    UseHDR: 1
+    ApplyFillHoleFix: 1
+    ShouldRemoveFlickerFinalControl: 1
+    EnablePerPlatformAutoSafeGuard: 1
+--- !u!114 &-303427442537097772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f62c9c65cf3354c93be831c8bc075510, type: 3}
+  m_Name: ScreenSpaceAmbientOcclusion
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  m_Settings:
+    AOMethod: 0
+    Downsample: 0
+    AfterOpaque: 0
+    Source: 1
+    NormalSamples: 1
+    Intensity: 3
+    DirectLightingStrength: 0.25
+    Radius: 0.035
+    Samples: 1
+    BlurQuality: 0
+    Falloff: 100
+    SampleCount: -1
+  m_BlueNoise256Textures:
+  - {fileID: 2800000, guid: 36f118343fc974119bee3d09e2111500, type: 3}
+  - {fileID: 2800000, guid: 4b7b083e6b6734e8bb2838b0b50a0bc8, type: 3}
+  - {fileID: 2800000, guid: c06cc21c692f94f5fb5206247191eeee, type: 3}
+  - {fileID: 2800000, guid: cb76dd40fa7654f9587f6a344f125c9a, type: 3}
+  - {fileID: 2800000, guid: e32226222ff144b24bf3a5a451de54bc, type: 3}
+  - {fileID: 2800000, guid: 3302065f671a8450b82c9ddf07426f3a, type: 3}
+  - {fileID: 2800000, guid: 56a77a3e8d64f47b6afe9e3c95cb57d5, type: 3}
+  m_Shader: {fileID: 4800000, guid: 0849e84e3d62649e8882e9d6f056a017, type: 3}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30,7 +109,14 @@ MonoBehaviour:
     hdrDebugViewPS: {fileID: 4800000, guid: 573620ae32aec764abd4d728906d2587, type: 3}
   m_RendererFeatures:
   - {fileID: -3195648057207569310}
-  m_RendererFeatureMap: 62c4f9f205c7a6d3
+  - {fileID: 2389074533225432561}
+  - {fileID: 4556002175345266745}
+  - {fileID: -303427442537097772}
+  - {fileID: 6420581762675837623}
+  - {fileID: 7487870619312283803}
+  - {fileID: -3456113623005595172}
+  - {fileID: -2960588121170925598}
+  m_RendererFeatureMap: 62c4f9f205c7a6d3f185d54ea1b2272139905cf9d62b3a3fd49578405902cafbb70aa56f187d1a599b6031e4a742ea67dcf95c9df86a09d0e2a75d27cae0e9d6
   m_UseNativeRenderPass: 0
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   xrSystemData: {fileID: 11400000, guid: 60e1133243b97e347b653163a8c01b64, type: 2}
@@ -64,8 +150,75 @@ MonoBehaviour:
     failOperation: 0
     zFailOperation: 0
   m_ShadowTransparentReceive: 1
-  m_RenderingMode: 0
+  m_RenderingMode: 1
   m_DepthPrimingMode: 0
   m_CopyDepthMode: 1
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 1
+--- !u!114 &2389074533225432561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8d7c17980e424d4b98c323bdfb1f08f, type: 3}
+  m_Name: PRTRelight
+  m_EditorClassIdentifier: 
+  m_Active: 1
+--- !u!114 &4556002175345266745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79ad01e4948ae5646bedb4f540ca08d9, type: 3}
+  m_Name: PRTComposite
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  compositeMaterial: {fileID: 2100000, guid: 5abe70d23e0e89e4e940ac087fc79f84, type: 2}
+--- !u!114 &6420581762675837623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43d4cff1e9f4474459fa481ce2533d5d, type: 3}
+  m_Name: PreTerrainRenderFeature
+  m_EditorClassIdentifier: 
+  m_Active: 1
+--- !u!114 &7487870619312283803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1d14f7e6aec80f4ca217e1a4ce048a7, type: 3}
+  m_Name: ScreenSpacePlanarReflectionsFeature
+  m_EditorClassIdentifier: 
+  m_Active: 0
+  Settings:
+    cs: {fileID: 7200000, guid: 33dae96abe0595f45876b71570487c25, type: 3}
+    ShouldRenderSSPR: 1
+    HorizontalReflectionPlaneHeightWS: 0
+    FadeOutScreenBorderWidthVerticle: 0.803
+    FadeOutScreenBorderWidthHorizontal: 0.01
+    ScreenLRStretchIntensity: 0
+    ScreenLRStretchThreshold: -0.304
+    TintColor: {r: 1, g: 1, b: 1, a: 1}
+    RT_height: 1024
+    UseHDR: 1
+    ApplyFillHoleFix: 1
+    ShouldRemoveFlickerFinalControl: 0
+    EnablePerPlatformAutoSafeGuard: 1

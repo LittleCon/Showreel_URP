@@ -67,14 +67,14 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _CoverageAO: 1
-    - _CoverageAmount: 0.84
-    - _CoverageFalloff: 20
+    - _CoverageAO: 0
+    - _CoverageAmount: 5
+    - _CoverageFalloff: 14.66
     - _CoverageSmoothness: 0.43
-    - _DetailNormalIntensity: -3
-    - _DisplacementAmount: 0.304
+    - _DetailNormalIntensity: 1
+    - _DisplacementAmount: 0
     - _NormalBlur: 1
-    - _NormalIntensity: -1.97
+    - _NormalIntensity: 0.03
     - _Occlusion: 1
     - _Smoothness: 0.528
     - _TerrainBlender: 1

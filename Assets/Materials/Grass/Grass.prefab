@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4904560344541106383
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3263788702118832609}
+  - component: {fileID: 293678887494312513}
+  m_Layer: 3
+  m_Name: Grass
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3263788702118832609
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4904560344541106383}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &293678887494312513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4904560344541106383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3a180c2796ac2d48aec1d5ff9d685a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  computeShader: {fileID: 7200000, guid: 8d04718a9ccbe4840b17d399ca205ec8, type: 3}
+  material: {fileID: 2100000, guid: 3ac217c82b7aa8a4998c08e25483b69d, type: 2}
+  cam: {fileID: 0}
+  tileResolution: 300
+  tileCount: 16
+  jitterStrength: 0
+  growMask: {fileID: 2800000, guid: 4177fcca3092f644b8fa1d43164f3fef, type: 3}
+  colorMask: {fileID: 2800000, guid: 9f66a44095ea3344ebc1dde12fed9e09, type: 3}
+  distanceCullStartDisLOD0: 5
+  distanceCullEndDisLOD0: 80
+  distanceCullStartDisLOD1: 120
+  distanceCullEndDisLOD1: 200
+  frustumCullNearOffset: -3
+  frustumCullEdgeOffset: -1
+  clumpTextureHeight: 512
+  clumpTextureWidth: 512
+  clumpingVoronoiMaterial: {fileID: 2100000, guid: 0a497bf1fa9ea1f42b22ee58c736200b, type: 2}
+  clumpScale: 0.2
+  clumpParameters:
+  - pullToCentre: 0.2
+    pointInSameDirection: 0.5
+    baseHeight: 2
+    heightRandom: 0.2
+    baseWidth: 0.02
+    widthRandom: 0.01
+    baseTilt: 0.9
+    tiltRandom: 0.02
+    baseBend: 1.5
+    bendRandom: 0.05
+    terrainColorBlending: 0.2
+  - pullToCentre: 0.2
+    pointInSameDirection: 0.4
+    baseHeight: 1.5
+    heightRandom: 0.2
+    baseWidth: 0.03
+    widthRandom: 0.01
+    baseTilt: 0.85
+    tiltRandom: 0.02
+    baseBend: 1
+    bendRandom: 0.05
+    terrainColorBlending: 0.3
+  localWindTex: {fileID: 2800000, guid: bba2f4ee505572246ad616a278074129, type: 3}
+  localWindStrength: 0.5
+  localWindScale: 0.01
+  localWindSpeed: 0.1
+  localWindRotateAmount: 0.3
